@@ -1,3 +1,7 @@
+/**
+ * @module CC.CONSTANTS / CC.Utils
+ * Global logical world dimensions, localStorage keys, navigator badges, and math helpers.
+ */
 window.CC = window.CC || {};
 
 CC.CONSTANTS = {
