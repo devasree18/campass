@@ -1,0 +1,9 @@
+{
+  "name": "compass-capstan-four-ocean-trials",
+  "version": "1.0.0",
+  "description": "G1109: Compass Capstan - The Four Ocean Trials 2D Nautical Strategy Game",
+  "scripts": {
+    "test": "node tests/verify_physics.js && node tests/bot_playability_test.js"
+  },
+  "license": "MIT"
+}
