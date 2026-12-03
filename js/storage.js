@@ -1,3 +1,7 @@
+/**
+ * @module CC.Storage
+ * Persists unlocked levels, best scores, star ratings, badges, and user settings via localStorage.
+ */
 window.CC = window.CC || {};
 
 CC.Storage = (() => {
