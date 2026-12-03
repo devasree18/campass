@@ -1,3 +1,7 @@
+/**
+ * @module CC.Ocean
+ * Dynamic ocean simulation: directional currents, waves, orbiting whirlpools, temperature cycles, and storms.
+ */
 window.CC = window.CC || {};
 
 CC.Ocean = (() => {
