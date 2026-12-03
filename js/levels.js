@@ -1,3 +1,7 @@
+/**
+ * @module CC.Levels
+ * Configuration for all four Ocean Trials, barges, harbors, obstacles, ocean hazards, and pickups.
+ */
 window.CC = window.CC || {};
 
 CC.Levels = [
