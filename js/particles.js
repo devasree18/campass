@@ -1,3 +1,7 @@
+/**
+ * @module CC.Particles
+ * Pre-allocated particle object pool for water splashes, barge wakes, and gadget/collision sparks.
+ */
 window.CC = window.CC || {};
 
 CC.Particles = (() => {
