@@ -1,3 +1,7 @@
+/**
+ * @module CC.Cinematic
+ * Animated World Map camera transitions, Bezier voyage routes, and Grand Compass Restoration finale.
+ */
 window.CC = window.CC || {};
 
 CC.Cinematic = (() => {
