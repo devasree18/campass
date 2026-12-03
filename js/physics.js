@@ -1,3 +1,7 @@
+/**
+ * @module CC.Physics
+ * 2D Newtonian barge movement, obstacle/barge collisions, pickup collection, and harbor docking.
+ */
 window.CC = window.CC || {};
 
 CC.Physics = (() => {
