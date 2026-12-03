@@ -1,3 +1,7 @@
+/**
+ * @module CC.Audio
+ * Procedural Web Audio synthesizer for ocean waves, whirlpools, capstan ratchets, storms, and chimes.
+ */
 window.CC = window.CC || {};
 
 CC.Audio = (() => {
