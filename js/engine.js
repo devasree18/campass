@@ -1,3 +1,7 @@
+/**
+ * @module CC.Engine
+ * Main requestAnimationFrame game loop, scoring, keyboard shortcuts, and Level 4 Grand Compass puzzle.
+ */
 window.CC = window.CC || {};
 
 CC.Engine = (() => {
