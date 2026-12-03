@@ -17,3 +17,13 @@ A 2D top-down nautical strategy adventure built with HTML5 Canvas, CSS3, and mod
 - **1–4 / Tab** (or Click Barge): Switch active barge/capstan
 - **F / G**: Activate Steam-Jet Booster / Aether Stabilizer gadgets
 - **P / Esc**: Pause game (or Skip Cinematic)
+
+## Gadgets & Ocean Boosters
+- **⚡ Steam-Jet Booster (`F`)**: `1.65x` hauling thrust and `55%` resistance to currents/whirlpools for `5.5s`.
+- **🛡 Aether Stabilizer (`G`)**: Vents chain tension, repairs `+15%` hull, and clears magnetic interference for `6.5s`.
+- **Collectible Buoys**: Pick up floating Hydro-Jet (`⚡`), Chain Stabilizer (`🛡`), Aether Gyro-Lock (`🧭`), and Chronos (`⏱` `+18s`) beacons on the sea chart.
+
+## Running Tests
+```bash
+npm test
+```
