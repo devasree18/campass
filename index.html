@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>G1109: Compass Capstan – The Four Ocean Trials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global Background Animated Ocean Canvas (used on Menus & World Map) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== MAIN MENU ==================== -->
+  <section id="screen-menu" class="screen active" aria-label="Main Menu">
+    <div class="menu-shell">
+      <div class="menu-emblem-col">
+        <div class="compass-3d-stage" id="menu-compass-stage" title="Interactive 3D Azimuth Compass">
+          <div class="compass-aura"></div>
+          <div class="compass-gimbal gimbal-outer"></div>
+          <div class="compass-gimbal gimbal-inner"></div>
+          <svg class="compass-svg-3d" viewBox="0 0 260 260" aria-hidden="true">
+            <defs>
+              <radialGradient id="brassRim" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffe7a3" />
+                <stop offset="45%" stop-color="#d4a24c" />
+                <stop offset="85%" stop-color="#7c5319" />
+                <stop offset="100%" stop-color="#3e2609" />
+              </radialGradient>
+              <radialGradient id="oceanDial" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0d3b5c" />
+                <stop offset="70%" stop-color="#072138" />
+                <stop offset="100%" stop-color="#03111f" />
+              </radialGradient>
+              <linearGradient id="needleGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff4c4" />
+                <stop offset="50%" stop-color="#f5bd41" />
+                <stop offset="100%" stop-color="#b57416" />
+              </linearGradient>
+              <linearGradient id="needleTeal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#37e6d6" />
+                <stop offset="100%" stop-color="#0b6170" />
+              </linearGradient>
+            </defs>
+            <circle cx="130" cy="130" r="122" fill="url(#brassRim)" />
+            <circle cx="130" cy="130" r="112" fill="#10293e" stroke="#f0c76b" stroke-width="1.5" />
+            <circle cx="130" cy="130" r="102" fill="url(#oceanDial)" stroke="rgba(64,224,208,0.4)" stroke-width="1.5" />
+            <g id="menu-compass-ticks" stroke="#d8b263" stroke-width="1.5" opacity="0.85"></g>
+            <text x="130" y="57" text-anchor="middle" fill="#ffe08c" font-family="Cinzel, serif" font-size="16" font-weight="700">N</text>
+            <text x="202" y="135" text-anchor="middle" fill="#89d6d3" font-family="Cinzel, serif" font-size="14" font-weight="700">E</text>
+            <text x="130" y="213" text-anchor="middle" fill="#89d6d3" font-family="Cinzel, serif" font-size="14" font-weight="700">S</text>
+            <text x="58" y="135" text-anchor="middle" fill="#89d6d3" font-family="Cinzel, serif" font-size="14" font-weight="700">W</text>
+            <circle cx="130" cy="130" r="64" fill="none" stroke="rgba(245,189,65,0.28)" stroke-dasharray="4 5" stroke-width="1.5" />
+            <g id="menu-compass-needle" transform="rotate(28 130 130)">
+              <polygon points="130,36 141,130 130,118 119,130" fill="url(#needleGold)" />
+              <polygon points="130,224 141,130 130,142 119,130" fill="url(#needleTeal)" />
+              <circle cx="130" cy="130" r="11" fill="url(#brassRim)" stroke="#081a2c" stroke-width="2" />
+              <circle cx="130" cy="130" r="4" fill="#46f5e7" />
+            </g>
+          </svg>
+          <div class="emblem-code">SYSTEM G1109 // MARITIME COMMAND</div>
+        </div>
+
+        <div class="menu-stats-ribbon">
+          <div class="stat-pill">
+            <span class="stat-label">BEST SCORE</span>
+            <span class="stat-value" id="menu-best-score">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">GAME PROGRESS</span>
+            <span class="stat-value" id="menu-progress">0 / 4 TRIALS</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">HIGHEST RANK</span>
+            <span class="stat-value" id="menu-rank">INITIATE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-nav-col">
+        <div class="title-block">
+          <div class="eyebrow">ANCIENT MARITIME NAVIGATION SYSTEM</div>
+          <h1 class="game-logo">COMPASS CAPSTAN</h1>
+          <div class="game-subtitle">THE FOUR OCEAN TRIALS</div>
+          <p class="menu-lore">
+            A magnetic abyssal anomaly has fractured the world's sea lanes. Command the azimuth capstans,
+            master shifting ocean currents and anchor-chain tension, and restore the legendary Grand Compass.
+          </p>
+        </div>
+
+        <nav class="menu-buttons" aria-label="Main Navigation">
+          <button id="btn-play-game" class="btn-nautical btn-primary" type="button">
+            <span class="btn-icon">⚓</span>
+            <span class="btn-text">
+              <strong id="btn-play-label">Play Game</strong>
+              <small id="btn-play-sub">Embark on Trial I: The Awakening Waters</small>
+            </span>
+            <span class="btn-arrow">→</span>
+          </button>
+
+          <button id="btn-level-select" class="btn-nautical" type="button">
+            <span class="btn-icon">🧭</span>
+            <span class="btn-text">
+              <strong>Level Selection</strong>
+              <small>Explore the 4 Ocean Regions &amp; World Map</small>
+            </span>
+            <span class="btn-arrow">→</span>
+          </button>
+
+          <div class="menu-row-2">
+            <button id="btn-how-to-play" class="btn-nautical btn-compact" type="button">
+              <span class="btn-icon">📜</span>
+              <span class="btn-text"><strong>How to Play</strong></span>
+            </button>
+            <button id="btn-settings" class="btn-nautical btn-compact" type="button">
+              <span class="btn-icon">⚙️</span>
+              <span class="btn-text"><strong>Settings</strong></span>
+            </button>
+          </div>
+
+          <button id="btn-sound-toggle" class="btn-nautical btn-sound" type="button">
+            <span class="btn-icon" id="menu-sound-icon">🔊</span>
+            <span class="btn-text">
+              <strong id="menu-sound-label">Sound: ON</strong>
+              <small>Ocean ambience, capstan ratchets &amp; storm synthesis</small>
+            </span>
+            <span class="sound-pill" id="menu-sound-pill">ACTIVE</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LEVEL SELECTION & WORLD MAP ==================== -->
+  <section id="screen-levels" class="screen" aria-label="Level Selection">
+    <div class="subscreen-shell wide">
+      <header class="subscreen-header">
+        <button class="btn-back" id="btn-levels-back" type="button">← Back to Port</button>
+        <div class="header-titles">
+          <div class="eyebrow">CHARTED SEA LANES</div>
+          <h2>THE FOUR OCEAN TRIALS</h2>
+        </div>
+        <div class="header-meta" id="levels-total-stars">★ 0 / 12</div>
+      </header>
+
+      <div class="world-map-banner">
+        <canvas id="world-map-preview" width="1100" height="210"></canvas>
+        <div class="world-map-caption">Connected Ocean Network — Complete each trial sequentially to unlock the next region</div>
+      </div>
+
+      <div class="levels-grid" id="levels-grid">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HOW TO PLAY ==================== -->
+  <section id="screen-howto" class="screen" aria-label="How to Play">
+    <div class="subscreen-shell">
+      <header class="subscreen-header">
+        <button class="btn-back" id="btn-howto-back" type="button">← Back</button>
+        <div class="header-titles">
+          <div class="eyebrow">COMMANDER'S MANUAL</div>
+          <h2>HOW TO PLAY</h2>
+        </div>
+        <div class="header-meta">G1109 OPS</div>
+      </header>
+
+      <div class="howto-grid">
+        <article class="glass-card">
+          <h3>🧭 1. Azimuth Compass &amp; Calibration</h3>
+          <p>Rotate the brass Azimuth Compass with <strong>Mouse Drag</strong> or <strong>A / D</strong> (or <strong>← / →</strong>) to aim your hauling direction.</p>
+          <p>Press <strong>R</strong> (or click <em>Calibrate</em>) to lock the compass to true maritime bearing. In <strong>Level 3 &amp; 4</strong>, magnetic storms scramble the needle—watch harbor beacons and current arrows, then recalibrate when safe!</p>
+        </article>
+
+        <article class="glass-card">
+          <h3>⚙️ 2. Capstan &amp; Anchor-Chain Control</h3>
+          <p>Press <strong>W / ↑</strong> or drag the <strong>Capstan Wheel clockwise (E)</strong> to haul the barge along your compass heading.</p>
+          <p>Press <strong>Q</strong> (or drag counter-clockwise) to pay out chain and relieve tension. Press <strong>Space</strong> to drop or weigh the <strong>Anchor Lock</strong>—holding a barge steady against fierce currents or while commanding another barge (keys <strong>1–4</strong>).</p>
+        </article>
+
+        <article class="glass-card">
+          <h3>🌊 3. Dynamic Ocean Physics</h3>
+          <ul>
+            <li><strong>Directional Currents:</strong> Luminous water arrows push barges off course—steer into currents to compensate!</li>
+            <li><strong>Temperature Cycles:</strong> <em>Cold</em> contracts chains (raising tension); <em>Hot</em> expands chains (adding slack).</li>
+            <li><strong>Whirlpools &amp; Storms:</strong> Vortices pull barges inward; lightning storms dim visibility and shift wind vectors.</li>
+          </ul>
+        </article>
+
+        <article class="glass-card">
+          <h3>⌨️ 4. Full Controls Reference</h3>
+          <div class="controls-table">
+            <div><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></div><div>Rotate Azimuth Compass</div>
+            <div><kbd>W</kbd> / <kbd>S</kbd> or <kbd>↑</kbd> <kbd>↓</kbd></div><div>Haul Forward / Ease Brake</div>
+            <div><kbd>Q</kbd> / <kbd>E</kbd></div><div>Pay Out Chain / Wind Capstan</div>
+            <div><kbd>Space</kbd></div><div>Toggle Anchor Lock</div>
+            <div><kbd>R</kbd></div><div>Recalibrate Compass</div>
+            <div><kbd>1</kbd>–<kbd>4</kbd> / <kbd>Tab</kbd></div><div>Select Barge / Capstan</div>
+            <div><kbd>F</kbd> / <kbd>G</kbd></div><div>Steam-Jet Booster / Aether Stabilizer</div>
+            <div><kbd>P</kbd> / <kbd>Esc</kbd></div><div>Pause Mission</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SETTINGS ==================== -->
+  <section id="screen-settings" class="screen" aria-label="Settings">
+    <div class="subscreen-shell narrow">
+      <header class="subscreen-header">
+        <button class="btn-back" id="btn-settings-back" type="button">← Back</button>
+        <div class="header-titles">
+          <div class="eyebrow">SYSTEM CONFIGURATION</div>
+          <h2>SETTINGS</h2>
+        </div>
+        <div class="header-meta">LOCAL SAVE</div>
+      </header>
+
+      <div class="settings-panel glass-card">
+        <div class="setting-row">
+          <div>
+            <strong>Master Audio</strong>
+            <small>Enable or mute all sound effects and ocean ambience</small>
+          </div>
+          <button id="set-sound-btn" class="toggle-btn" type="button">ON</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Master Volume</strong>
+            <small>Overall synthesizer and effect loudness</small>
+          </div>
+          <input id="set-volume" type="range" min="0" max="100" value="70" />
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Current &amp; Force Vectors</strong>
+            <small>Show directional flow arrows and compass trajectory guide</small>
+          </div>
+          <button id="set-vectors-btn" class="toggle-btn" type="button">ON</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Visual Effects Quality</strong>
+            <small>Wave particles, splashes, and storm lighting detail</small>
+          </div>
+          <button id="set-quality-btn" class="toggle-btn" type="button">HIGH</button>
+        </div>
+
+        <div class="setting-row danger-row">
+          <div>
+            <strong>Reset Saved Progress</strong>
+            <small>Clear unlocked levels, stars, badges, and best scores</small>
+          </div>
+          <button id="set-reset-btn" class="btn-danger" type="button">Reset Progress</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== IN-GAME SCREEN & HUD ==================== -->
+  <section id="screen-game" class="screen" aria-label="Gameplay">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- TOP HUD BAR -->
+    <header class="hud-top">
+      <div class="hud-top-left">
+        <div class="hud-badge-level" id="hud-level-tag">TRIAL I</div>
+        <div class="hud-level-meta">
+          <div class="hud-level-title" id="hud-level-name">The Awakening Waters</div>
+          <div class="hud-level-sub" id="hud-barge-pills"></div>
+        </div>
+      </div>
+
+      <div class="hud-top-center">
+        <div class="hud-metric">
+          <span class="metric-lbl">TIME</span>
+          <span class="metric-val mono" id="hud-timer">00:00</span>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-metric">
+          <span class="metric-lbl">SCORE</span>
+          <span class="metric-val mono gold" id="hud-score">0</span>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-metric">
+          <span class="metric-lbl">DELIVERED</span>
+          <span class="metric-val mono teal" id="hud-delivered">0 / 1</span>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <button id="hud-mute-btn" class="hud-icon-btn" type="button" title="Toggle Sound">🔊</button>
+        <button id="hud-pause-btn" class="hud-icon-btn" type="button" title="Pause (P)">⏸ Pause</button>
+      </div>
+    </header>
+
+    <!-- LEFT HUD: INTERACTIVE AZIMUTH COMPASS -->
+    <aside class="hud-left glass-hud">
+      <div class="hud-panel-title">
+        <span>AZIMUTH COMPASS</span>
+        <span class="cal-pill" id="hud-cal-status">UNCALIBRATED</span>
+      </div>
+
+      <div class="hud-compass-wrap" id="hud-compass-wrap" title="Drag to rotate compass heading">
+        <canvas id="hud-compass-canvas" width="210" height="210"></canvas>
+      </div>
+
+      <div class="compass-readouts">
+        <div class="readout-box">
+          <span>HEADING</span>
+          <strong class="mono" id="hud-heading-deg">000°</strong>
+        </div>
+        <div class="readout-box">
+          <span>TARGET</span>
+          <strong class="mono gold" id="hud-target-deg">090°</strong>
+        </div>
+      </div>
+
+      <div class="compass-actions">
+        <button id="btn-compass-left" class="mini-btn" type="button" title="Rotate Left (A / ←)">⟲ -15°</button>
+        <button id="btn-calibrate" class="btn-calibrate" type="button" title="Calibrate Compass (R)">✦ Calibrate (R)</button>
+        <button id="btn-compass-right" class="mini-btn" type="button" title="Rotate Right (D / →)">+15° ⟳</button>
+      </div>
+
+      <div class="mag-meter" id="hud-mag-wrap">
+        <div class="mag-label">
+          <span>MAGNETIC INTERFERENCE</span>
+          <span class="mono" id="hud-mag-pct">0%</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill mag-fill" id="hud-mag-bar"></div></div>
+      </div>
+    </aside>
+
+    <!-- RIGHT HUD: CHAIN TENSION & DYNAMIC OCEAN TELEMETRY -->
+    <aside class="hud-right glass-hud">
+      <div class="hud-panel-title">
+        <span>CHAIN &amp; OCEAN</span>
+        <span class="barge-tag" id="hud-active-barge">BARGE I</span>
+      </div>
+
+      <div class="tension-block">
+        <div class="tension-header">
+          <span>CHAIN TENSION</span>
+          <strong class="mono" id="hud-tension-pct">0%</strong>
+        </div>
+        <div class="meter-track tension-track">
+          <div class="meter-fill tension-fill" id="hud-tension-bar"></div>
+        </div>
+        <div class="tension-sub">
+          <span id="hud-chain-len">Chain: 100%</span>
+          <span id="hud-barge-hp">Hull: 100%</span>
+        </div>
+      </div>
+
+      <div class="ocean-telemetry">
+        <div class="tele-item">
+          <div class="tele-compass-mini">
+            <span class="mini-arrow" id="hud-current-arrow">➤</span>
+          </div>
+          <div>
+            <small>OCEAN CURRENT</small>
+            <strong id="hud-current-text">Gentle East (1.2 kts)</strong>
+          </div>
+        </div>
+
+        <div class="tele-item">
+          <div class="temp-orb" id="hud-temp-orb">🌡</div>
+          <div>
+            <small>TEMPERATURE CYCLE</small>
+            <strong id="hud-temp-text">Mild (Nominal Chain)</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="warnings-stack" id="hud-warnings">
+        <!-- Dynamic warning pills -->
+      </div>
+    </aside>
+
+    <!-- BOTTOM HUD: INTERACTIVE CAPSTAN & OBJECTIVE -->
+    <footer class="hud-bottom glass-hud">
+      <div class="capstan-widget">
+        <div class="capstan-wheel-wrap" id="hud-capstan-wheel-wrap" title="Drag clockwise to Haul (E), counter-clockwise to Pay Out (Q)">
+          <canvas id="hud-capstan-canvas" width="96" height="96"></canvas>
+        </div>
+        <div class="capstan-btns">
+          <button id="btn-chain-extend" class="cap-btn" type="button" title="Pay Out Chain (Q)">
+            <span>↺ Pay Out</span><kbd>Q</kbd>
+          </button>
+          <button id="btn-chain-anchor" class="cap-btn cap-anchor" type="button" title="Anchor Lock (Space)">
+            <span id="lbl-anchor-state">⚓ Anchor Lock</span><kbd>Space</kbd>
+          </button>
+          <button id="btn-chain-haul" class="cap-btn cap-haul" type="button" title="Haul Along Heading (E / W)">
+            <span>↻ Haul In</span><kbd>E</kbd>
+          </button>
+        </div>
+      </div>
+
+      <div class="gadget-rack" aria-label="Nautical Gadgets">
+        <button id="btn-gadget-boost" class="gadget-btn" type="button" title="Steam-Jet Booster (F): +65% Thrust &amp; Current Resistance for 5.5s">
+          <span class="gadget-top"><span>⚡ Steam-Jet</span><kbd>F</kbd></span>
+          <span class="gadget-sub" id="lbl-gadget-boost">Charges: 1</span>
+        </button>
+        <button id="btn-gadget-stab" class="gadget-btn gadget-gold" type="button" title="Aether Stabilizer (G): Vent Chain Tension, +15% Hull &amp; Magnetic Shield">
+          <span class="gadget-top"><span>🛡 Stabilizer</span><kbd>G</kbd></span>
+          <span class="gadget-sub" id="lbl-gadget-stab">Charges: 1</span>
+        </button>
+      </div>
+
+      <div class="objective-strip">
+        <div class="obj-header">
+          <span class="obj-label">MISSION OBJECTIVE</span>
+          <button id="btn-hint" class="btn-hint" type="button">💡 Tactical Hint</button>
+        </div>
+        <div class="obj-text" id="hud-objective-text">Calibrate the compass and guide Barge I to the Golden Harbor.</div>
+        <div class="hint-banner hidden" id="hud-hint-banner"></div>
+      </div>
+    </footer>
+
+    <!-- TUTORIAL / PHASE TOAST -->
+    <div id="hud-tutorial-toast" class="tutorial-toast hidden" role="status">
+      <div class="toast-head">
+        <span id="toast-step">NAVIGATION BRIEFING</span>
+        <button id="toast-close" type="button" aria-label="Dismiss">✕</button>
+      </div>
+      <p id="toast-body"></p>
+    </div>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="overlay-pause" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="eyebrow">COMMAND SUSPENDED</div>
+        <h2>TRIAL PAUSED</h2>
+        <div class="modal-actions-col">
+          <button id="btn-resume" class="btn-nautical btn-primary" type="button">Resume Command</button>
+          <button id="btn-restart-pause" class="btn-nautical" type="button">Restart Trial</button>
+          <button id="btn-settings-pause" class="btn-nautical" type="button">Settings</button>
+          <button id="btn-quit-pause" class="btn-nautical" type="button">Exit to Level Select</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAND COMPASS FINAL PUZZLE OVERLAY (LEVEL 4 FINALE) -->
+    <div id="overlay-grand-puzzle" class="modal-overlay hidden">
+      <div class="modal-card puzzle-card">
+        <div class="eyebrow">FOUR STATIONS DOCKED // FINAL PROTOCOL</div>
+        <h2>RESTORE THE GRAND COMPASS</h2>
+        <p class="puzzle-desc">
+          All four barges have anchored at the ancient stations! Rotate the four concentric azimuth rings
+          until every cardinal seal aligns with its glowing resonance beam.
+        </p>
+        <div class="grand-puzzle-stage">
+          <canvas id="grand-puzzle-canvas" width="340" height="340"></canvas>
+        </div>
+        <div class="puzzle-controls" id="grand-puzzle-controls"></div>
+        <div class="puzzle-status" id="grand-puzzle-status">Align all 4 rings (0/4 Resonating)</div>
+      </div>
+    </div>
+
+    <!-- MISSION RESULT MODAL (WIN / LOSS) -->
+    <div id="overlay-result" class="modal-overlay hidden">
+      <div class="modal-card result-card">
+        <div class="eyebrow" id="res-eyebrow">TRIAL REPORT</div>
+        <h2 id="res-title">MISSION COMPLETE</h2>
+        <div class="result-stars" id="res-stars">★★★</div>
+        <div class="result-badge-pill hidden" id="res-badge">🏅 Bronze Navigator Badge</div>
+        <p class="result-reason" id="res-reason"></p>
+        <div class="result-breakdown" id="res-breakdown"></div>
+        <div class="modal-actions-row">
+          <button id="btn-res-retry" class="btn-nautical btn-compact" type="button">↻ Replay</button>
+          <button id="btn-res-levels" class="btn-nautical btn-compact" type="button">🗺 Map</button>
+          <button id="btn-res-next" class="btn-nautical btn-primary btn-compact" type="button">Next Trial →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CINEMATIC TRANSITION OVERLAY ==================== -->
+  <section id="overlay-cinematic" class="cinematic-screen hidden" aria-label="Cinematic Ocean Journey">
+    <canvas id="cinematic-canvas"></canvas>
+    <div class="cinematic-ui">
+      <div class="cinematic-top">
+        <div class="cinematic-tag" id="cin-tag">OCEAN LOG // REGION TRANSITION</div>
+        <button id="btn-skip-cinematic" class="btn-skip" type="button">Skip Cinematic (Space / Esc) ⏭</button>
+      </div>
+      <div class="cinematic-bottom">
+        <div class="cinematic-badge hidden" id="cin-badge"></div>
+        <h2 id="cin-title">Charting Course...</h2>
+        <p id="cin-subtitle"></p>
+        <button id="btn-cin-continue" class="btn-nautical btn-primary hidden" type="button">Continue Voyage →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ordered Scripts (works on both HTTP and file:// with zero bundler) -->
+  <script src="js/constants.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/ocean.js"></script>
+  <script src="js/compass.js"></script>
+  <script src="js/capstan.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/cinematic.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
