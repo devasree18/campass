@@ -1,3 +1,7 @@
+/**
+ * @module CC.HUD
+ * Manages real-time DOM telemetry, compass/capstan widget updates, warnings, and gadget states.
+ */
 window.CC = window.CC || {};
 
 CC.HUD = (() => {
