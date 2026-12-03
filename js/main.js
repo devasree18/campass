@@ -1,3 +1,7 @@
+/**
+ * @module CC.Main
+ * Application bootstrap, screen router, Level Selection cards, Settings, and interactive pointer bindings.
+ */
 window.CC = window.CC || {};
 
 CC.Main = (() => {
