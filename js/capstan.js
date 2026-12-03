@@ -1,3 +1,7 @@
+/**
+ * @module CC.Capstan
+ * Mechanical capstan and anchor-chain simulation handling tension, temperature stress, and overload snap.
+ */
 window.CC = window.CC || {};
 
 CC.Capstan = (() => {
