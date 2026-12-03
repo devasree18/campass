@@ -1,3 +1,7 @@
+/**
+ * @module CC.Renderer
+ * HTML5 Canvas top-down renderer for ocean waves, currents, whirlpools, sharks, pickups, and barges.
+ */
 window.CC = window.CC || {};
 
 CC.Renderer = (() => {
