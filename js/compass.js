@@ -1,3 +1,7 @@
+/**
+ * @module CC.Compass
+ * Interactive 360-degree Azimuth Compass with calibration, target bearing, and magnetic interference.
+ */
 window.CC = window.CC || {};
 
 CC.Compass = (() => {
